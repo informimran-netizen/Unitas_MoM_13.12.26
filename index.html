@@ -1,0 +1,389 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Unitas meeting minutes</title>
+<meta name="description" content="Minutes of the 13 December 2026 meeting between Unitas Fashion Centre shop owners and the builder, available in English, Hindi, Marathi and Hinglish. The reader picks a language on opening and the minutes show in it, with a switcher at the top. Also known as MoM, meeting notes, Unitas shop owners meeting.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+Devanagari:wght@400;500;600;700&display=swap">
+<style>
+:root{
+  /* Layout: one calm reading column. Language choice opens the page, a segmented switcher stays pinned on top. */
+  --bg:#f6f8f7; --surface:#ffffff; --fg:#0e1a17; --muted:#52645f; --line:#d5dedb;
+  --accent:#0b7a63; --accent-fg:#ffffff; --accent-soft:#e3f1ed;
+  --font:"Inter","Noto Sans Devanagari",system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#0e1513; --surface:#151f1c; --fg:#e8f0ed; --muted:#9bb0a9; --line:#2a3a35;
+    --accent:#3fbf9f; --accent-fg:#06201a; --accent-soft:#17302a; color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0e1513; --surface:#151f1c; --fg:#e8f0ed; --muted:#9bb0a9; --line:#2a3a35;
+  --accent:#3fbf9f; --accent-fg:#06201a; --accent-soft:#17302a; color-scheme:dark;
+}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font-family:var(--font);font-size:16px;line-height:1.65;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:0}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--bg)}
+.wrap{max-width:720px;margin:0 auto;padding-block:20px 56px}
+
+/* language picker */
+.pick{min-height:70vh;display:flex;flex-direction:column;justify-content:center;gap:28px;padding-block:32px}
+.pick .kick{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);font-weight:700}
+.pick h1{font-size:clamp(26px,6vw,36px);line-height:1.25;margin:6px 0 0;text-wrap:balance}
+.pick .sub{color:var(--muted);margin:10px 0 0}
+.langs{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.langs button{font:inherit;text-align:left;padding:18px 16px;border:1.5px solid var(--line);background:var(--surface);color:var(--fg);
+  border-radius:10px;cursor:pointer;min-width:0}
+.langs button:hover{border-color:var(--accent)}
+.langs button:focus-visible,.seg button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.langs b{display:block;font-size:22px;line-height:1.3}
+.langs span{display:block;font-size:13px;color:var(--muted);margin-top:2px}
+@media (max-width:420px){.langs{grid-template-columns:1fr}}
+
+/* sticky switcher */
+.bar{position:sticky;top:env(safe-area-inset-top,0px);z-index:9;background:var(--bg);padding-block:10px;border-bottom:1px solid var(--line);margin-inline:-4px;padding-inline:4px}
+.seg{display:flex;gap:6px;overflow-x:auto}
+.seg button{font:inherit;font-size:14px;font-weight:600;padding:8px 14px;border-radius:999px;border:1.5px solid var(--line);
+  background:var(--surface);color:var(--fg);cursor:pointer;white-space:nowrap}
+.seg button[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--accent-fg)}
+
+/* document */
+.kicker{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);font-weight:700;margin:28px 0 4px}
+h1.title{font-size:clamp(24px,5.5vw,32px);line-height:1.25;margin:0 0 20px;text-wrap:balance}
+.info{border:1px solid var(--line);background:var(--surface);border-radius:10px;overflow:hidden;margin-bottom:22px}
+.info div{display:grid;grid-template-columns:minmax(120px,32%) 1fr;gap:12px;padding:10px 14px;border-top:1px solid var(--line)}
+.info div:first-child{border-top:0}
+.info dt{color:var(--muted);font-size:14px;margin:0}
+.info dd{margin:0;min-width:0}
+@media (max-width:420px){.info div{grid-template-columns:1fr;gap:0}}
+h2{font-size:19px;line-height:1.35;color:var(--accent);margin:34px 0 8px;text-wrap:balance}
+p{margin:0 0 12px}
+ul,ol{margin:0 0 12px;padding-left:1.3em}
+li{margin-bottom:8px;padding-left:.2em}
+li::marker{color:var(--accent)}
+.note{margin-top:36px;padding-top:14px;border-top:1px solid var(--line);color:var(--muted);font-size:13px}
+@media (prefers-reduced-motion:no-preference){.doc{animation:in .25s ease-out}@keyframes in{from{opacity:.4}to{opacity:1}}}
+</style>
+
+</head>
+<body>
+<div class="wrap" id="app"></div>
+
+<script>
+const LANGS=[
+ {k:"en",hash:"english",name:"English",sub:"Read in English",lang:"en"},
+ {k:"hi",hash:"hindi",name:"हिन्दी",sub:"हिन्दी में पढ़ें",lang:"hi"},
+ {k:"mr",hash:"marathi",name:"मराठी",sub:"मराठीत वाचा",lang:"mr"},
+ {k:"hg",hash:"hinglish",name:"Hinglish",sub:"Hinglish mein padhein",lang:"en-IN"}
+];
+
+const T={
+en:{
+ kicker:`Minutes of meeting`,
+ title:`Unitas Shop Owners with the Builder`,
+ labels:[`Date`,`Venue`,`Builder side present`,`Owners present`],
+ vals:[`13 December 2026`,`Unitas Fashion Centre`,`Mr. Saqib Ali Sayyed and Mr. Zoheb Ali Sayyed`,`More than 50 shop owners`],
+ intro:`A meeting of Unitas shop owners with the builder was held at Unitas Fashion Centre. Mr. Saqib Ali Sayyed opened by saying he wanted to clarify the negative perceptions that have developed around the project and himself, and that he was ready to answer them one by one. Some questions were put to him and he replied to each. The builder acknowledged that almost no work has been carried out since the last meeting, and attributed this and the pending compensation and OC to a shortage of funds, which he said he is arranging. The points discussed are recorded below. **All figures and explanations are the builder's own statements.**`,
+ note:`This page is available in four languages for convenience. If any wording differs, the English version applies.`,
+ sec:[
+ {h:`1. Project status and completion timeline`,b:[['ul',[
+  `The builder acknowledged that almost no work has been carried out since the last meeting.`,
+  `He said all the project's pending work, compensation, OC and similar matters are pending because of a shortage of funds, and that he is arranging funds, which he expects to do in the coming days through a confirmed deal of 230 shops.`,
+  `He gave a glimpse of the deal but declined to make the details public. He said he can share them with a few more responsible members, and that he has already shared them with 2 people.`,
+  `He also said that if any shop owners have a developer or investors, they can bring them in, and he is ready to collaborate with them as well.`,
+  `Asked about a Plan B for arranging funds, he said they are also in touch with a few other investors. If nothing works out, he said he will sell his property and complete the project.`,
+  `Once the funds are received, he said the project will be completed within 3.5 months, with an additional 2 months for allocating the electric meters.`]]]},
+ {h:`2. Mortgage`,b:[['p',`Owners asked whether the information that the entire project and all the shops are mortgaged with the bank is true, and what the loan amount and balance are.`],['ul',[
+  `The builder said this is not true and that a registered property cannot be mortgaged. Only the shops that were unbooked at the time of the loan were mortgaged.`,
+  `He showed a soft copy (PDF) of the list of mortgaged shop numbers, which was not sequential. He said this can also be verified on the RERA site.`,
+  `He said that if an owner finds his shop number in the list, it means the shop was booked after the mortgage, and the builder may have obtained an NOC for it.`,
+  `The builder stated that the loan amount was ₹24 crore and that about ₹13.5 crore is still outstanding.`]]]},
+ {h:`3. Rent and compensation`,b:[['p',`Owners asked for facts on the builder's claim that ₹2.5 crore has been paid to owners as rent or compensation.`],['ul',[
+  `The builder said he can prove it, one on one.`,
+  `Some owners present readily acknowledged that they had received it. The period varied, with some receiving it for 6 months or more and some for 1 year. None of them has received it in the last 3 to 4 months.`,
+  `**Balance rent:** The builder committed to pay the balance rent to all owners who have cleared their shop payments, until the owners take possession. His top priority is completing the pending work on the remaining floors, so he will try to pay rent from the 1st floor up to the top floor after 3 months.`,
+  `**Upper ground floor:** For the shops that the builder runs himself, such as Best Way, Café Ash and High Octane, he said he can meet these owners and discuss with them.`]]]},
+ {h:`4. Registration and agreements`,b:[['ul',[
+  `The builder said registrations were halted for a few months but never stopped, and that a few have recently been completed.`,
+  `From Monday or Tuesday, Mr. Zoheb Ali Sayyed will sit in the Unitas office and assist owners with registration.`]]]},
+ {h:`5. Maintenance, escalators and electricity`,b:[['ul',[
+  `Owners asked why the escalators and electricity have not been available since the start of the day.`,
+  `The builder said owners have not paid their maintenance. He appealed to owners who hold possession of their shops to pay their balance maintenance so the facilities can keep running.`,
+  `If the pending maintenance is received on time, he said the escalators will also be switched on at 10 AM.`]]]},
+ {h:`6. Ground floor staircase railing`,b:[['p',`Railing bars will be put on the ground floor staircase as soon as possible.`]]},
+ {h:`7. Staff and work updates`,b:[['ul',[
+  `**Staff:** Asked about the employees who have left Unitas, the builder said recruitment of new staff has already started.`,
+  `**Work updates:** A Google Sheet link will be shared, updated regularly, and accessible to the responsible members.`]]]},
+ {h:`8. Clarification on negative perceptions`,b:[['p',`The builder addressed the following perceptions:`],['ol',[
+  `All the shops were mortgaged. He replied as recorded in point 2.`,
+  `The builder committed financial fraud of a certain amount and moved money to Canada.`,
+  `The builder is going to run away to Canada.`,
+  `Substandard materials were used in the project.`]],
+  ['p',`He said these were spread by his ex-employees and a few unnamed shop owners, and that the information is false and misunderstood. He said he is not running away anywhere, as his ancestral family, parents, brother and house are all in Pune, and that he is committed to completing the project and handing it over to the owners.`],
+  ['p',`He said that because of these perceptions, they have lost a confirmed investment of ₹5 crore, which was confirmed by their third-party sales channel partner firm. After the meeting, one upper ground floor owner said he had witnessed 2 investors, worth ₹5 crore each, sign agreements and later retract because of false information passed on by ex-employees.`],
+  ['p',`On the allegation of substandard materials, the builder said that a few months ago, on a windy day, most of the glass of the opposite project was shattered, while the glass of his project stayed intact and none of it had even a crack. He said he will also share the latest architect reports later.`]]},
+ {h:`9. Closing remarks`,b:[['ul',[
+  `In his closing note, the builder acknowledged that the project was not completed on time and that the owners had to suffer. He said he is going through a testing time and asked for the owners' support, adding that he is trying his best and will complete the project under any circumstances. He appealed to all shop owners not to believe or spread rumours about the project, and said that for any clarification or doubt, they are available to clear it.`,
+  `After the meeting, Mr. Kazi, a shop owner who is a senior central government servant, said he has been associated with the builder for 13 years across multiple projects and has never had a serious complaint about his professionalism.`,
+  `Mr. Kazi also personally advised a few members to refrain from taking any legal action at this stage. As a senior government employee, he said he is aware of how people in government react to such matters. Since most of the work is already complete, he felt that taking legal action over the leftover work would only make the shop owners suffer for a longer period.`,
+  `More shop owners held and expressed similar views, among them a practising advocate and people familiar with the law.`]]]},
+ {h:`10. Discussions among owners after the meeting`,b:[['p',`After the meeting, owners discussed the following among themselves. These were not decided at the meeting, but will be put forward to the builder.`],['ol',[
+  `Owners of the currently operating, rented-out shops want an exclusive meeting with the builder. They offered to help recover the pending maintenance and to help keep the building running smoothly.`,
+  `Hold a meeting with the builder every 15 days.`,
+  `Ask the builder to give updates on the arrangement of funds every 2 to 3 days until the funds are arranged.`,
+  `Organise future meetings better: owners meet beforehand, finalise the points and appoint a few spokespersons, who alone speak to the builder. Only a few questions from the rest.`]]]}
+ ]},
+
+hi:{
+ kicker:`बैठक का कार्यवृत्त (MoM)`,
+ title:`यूनिटास दुकान मालिक और बिल्डर के बीच बैठक`,
+ labels:[`तारीख`,`स्थान`,`बिल्डर पक्ष से उपस्थित`,`उपस्थित मालिक`],
+ vals:[`13 दिसंबर 2026`,`यूनिटास फैशन सेंटर`,`श्री साक़िब अली सैयद और श्री ज़ोहेब अली सैयद`,`50 से अधिक दुकान मालिक`],
+ intro:`यूनिटास फैशन सेंटर में दुकान मालिकों की बिल्डर के साथ बैठक हुई। श्री साक़िब अली सैयद ने शुरुआत में कहा कि प्रोजेक्ट और स्वयं के बारे में जो नकारात्मक धारणाएँ बन गई हैं, वे उन पर स्पष्टीकरण देना चाहते हैं और एक-एक करके सभी सवालों के जवाब देने को तैयार हैं। उनसे कुछ सवाल पूछे गए और उन्होंने हर सवाल का जवाब दिया। बिल्डर ने माना कि पिछली बैठक के बाद से लगभग कोई काम नहीं हुआ है, और इसका तथा मुआवज़े व OC के लंबित होने का कारण धन की कमी बताया, जिसकी व्यवस्था वे कर रहे हैं। चर्चा के मुद्दे नीचे दर्ज हैं। **सभी आँकड़े और स्पष्टीकरण बिल्डर के अपने कथन हैं।**`,
+ note:`यह पेज सुविधा के लिए चार भाषाओं में उपलब्ध है। किसी शब्द-भेद की स्थिति में अंग्रेज़ी संस्करण मान्य होगा।`,
+ sec:[
+ {h:`1. प्रोजेक्ट की स्थिति और पूर्णता की समय-सीमा`,b:[['ul',[
+  `बिल्डर ने माना कि पिछली बैठक के बाद से लगभग कोई काम नहीं हुआ है।`,
+  `उन्होंने कहा कि प्रोजेक्ट का बाकी काम, मुआवज़ा, OC और ऐसे सभी मामले धन की कमी के कारण लंबित हैं। वे धन की व्यवस्था कर रहे हैं, जो उन्हें आने वाले दिनों में 230 दुकानों की एक पक्की डील के ज़रिए होने की उम्मीद है।`,
+  `उन्होंने डील की एक झलक दी, लेकिन विवरण सार्वजनिक करने से मना कर दिया। उन्होंने कहा कि वे कुछ और ज़िम्मेदार सदस्यों के साथ विवरण साझा कर सकते हैं, और 2 लोगों के साथ पहले ही साझा कर चुके हैं।`,
+  `उन्होंने यह भी कहा कि अगर किसी दुकान मालिक के पास कोई डेवलपर या निवेशक हैं, तो वे उन्हें ला सकते हैं, और वे उनके साथ भी सहयोग करने को तैयार हैं।`,
+  `धन जुटाने के प्लान B के बारे में पूछे जाने पर उन्होंने कहा कि वे कुछ अन्य निवेशकों के संपर्क में भी हैं। अगर कुछ भी काम नहीं बना, तो वे अपनी संपत्ति बेचकर प्रोजेक्ट पूरा करेंगे।`,
+  `धन मिलने के बाद, उन्होंने कहा कि प्रोजेक्ट 3.5 महीने में पूरा होगा, और इलेक्ट्रिक मीटर आवंटित करने के लिए 2 महीने अतिरिक्त लगेंगे।`]]]},
+ {h:`2. मॉर्गेज (गिरवी)`,b:[['p',`मालिकों ने पूछा कि क्या यह जानकारी सही है कि पूरा प्रोजेक्ट और सभी दुकानें बैंक के पास गिरवी हैं, और लोन की रकम तथा बकाया कितना है।`],['ul',[
+  `बिल्डर ने कहा कि यह सच नहीं है और रजिस्टर्ड प्रॉपर्टी गिरवी नहीं रखी जा सकती। लोन के समय जो दुकानें बुक नहीं हुई थीं, केवल वही गिरवी रखी गईं।`,
+  `उन्होंने गिरवी रखी दुकानों के नंबरों की सूची की सॉफ्ट कॉपी (PDF) दिखाई, जो क्रमवार नहीं थी। उन्होंने कहा कि इसे RERA साइट पर भी जाँचा जा सकता है।`,
+  `उन्होंने कहा कि अगर किसी मालिक को सूची में अपनी दुकान का नंबर मिलता है, तो इसका मतलब है कि दुकान गिरवी रखने के बाद बुक हुई थी, और बिल्डर ने उसके लिए NOC लिया हो सकता है।`,
+  `बिल्डर ने बताया कि लोन की रकम ₹24 करोड़ थी और लगभग ₹13.5 करोड़ अभी बकाया है।`]]]},
+ {h:`3. किराया और मुआवज़ा`,b:[['p',`मालिकों ने बिल्डर के इस दावे पर तथ्य माँगे कि मालिकों को किराये या मुआवज़े के रूप में ₹2.5 करोड़ दिए जा चुके हैं।`],['ul',[
+  `बिल्डर ने कहा कि वे इसे एक-एक करके साबित कर सकते हैं।`,
+  `उपस्थित कुछ मालिकों ने खुलकर माना कि उन्हें यह मिला है। अवधि अलग-अलग रही, किसी को 6 महीने या उससे अधिक और किसी को 1 साल तक मिला। उनमें से किसी को पिछले 3 से 4 महीनों में नहीं मिला है।`,
+  `**बकाया किराया:** बिल्डर ने वादा किया कि जिन मालिकों ने अपनी दुकान का भुगतान पूरा कर दिया है, उन सभी को मालिकों द्वारा कब्ज़ा लेने तक का बकाया किराया दिया जाएगा। उनकी पहली प्राथमिकता बाकी मंज़िलों का लंबित काम पूरा करना है, इसलिए वे 3 महीने बाद पहली मंज़िल से ऊपर तक की मंज़िलों का किराया देने की कोशिश करेंगे।`,
+  `**अपर ग्राउंड फ्लोर:** जो दुकानें बिल्डर खुद चलाते हैं, जैसे Best Way, Café Ash और High Octane, उनके मालिकों से वे मिलकर चर्चा कर सकते हैं, ऐसा उन्होंने कहा।`]]]},
+ {h:`4. रजिस्ट्रेशन और एग्रीमेंट`,b:[['ul',[
+  `बिल्डर ने कहा कि रजिस्ट्रेशन कुछ महीनों के लिए रुके थे लेकिन कभी बंद नहीं हुए, और हाल ही में कुछ पूरे किए गए हैं।`,
+  `सोमवार या मंगलवार से श्री ज़ोहेब अली सैयद यूनिटास ऑफिस में बैठेंगे और मालिकों की रजिस्ट्रेशन में मदद करेंगे।`]]]},
+ {h:`5. मेंटेनेंस, एस्केलेटर और बिजली`,b:[['ul',[
+  `मालिकों ने पूछा कि दिन की शुरुआत से एस्केलेटर और बिजली क्यों उपलब्ध नहीं हैं।`,
+  `बिल्डर ने कहा कि मालिकों ने अपना मेंटेनेंस नहीं भरा है। उन्होंने जिन मालिकों के पास दुकान का कब्ज़ा है, उनसे अपील की कि वे बकाया मेंटेनेंस भरें ताकि सुविधाएँ चलती रहें।`,
+  `उन्होंने कहा कि अगर बकाया मेंटेनेंस समय पर मिल जाता है, तो एस्केलेटर भी सुबह 10 बजे चालू कर दिए जाएँगे।`]]]},
+ {h:`6. ग्राउंड फ्लोर की सीढ़ियों की रेलिंग`,b:[['p',`ग्राउंड फ्लोर की सीढ़ियों पर जल्द से जल्द रेलिंग (सुरक्षा बार) लगाई जाएगी।`]]},
+ {h:`7. स्टाफ और कार्य अपडेट`,b:[['ul',[
+  `**स्टाफ:** यूनिटास छोड़कर गए कर्मचारियों के बारे में पूछे जाने पर बिल्डर ने कहा कि नए स्टाफ की भर्ती शुरू हो चुकी है।`,
+  `**कार्य अपडेट:** एक Google Sheet का लिंक साझा किया जाएगा, जो नियमित रूप से अपडेट होगी और ज़िम्मेदार सदस्यों के लिए उपलब्ध रहेगी।`]]]},
+ {h:`8. नकारात्मक धारणाओं पर स्पष्टीकरण`,b:[['p',`बिल्डर ने इन धारणाओं पर स्पष्टीकरण दिया:`],['ol',[
+  `सभी दुकानें गिरवी रखी गई हैं। उन्होंने बिंदु 2 में दर्ज के अनुसार जवाब दिया।`,
+  `बिल्डर ने एक निश्चित रकम की वित्तीय धोखाधड़ी की और पैसा कनाडा भेज दिया।`,
+  `बिल्डर कनाडा भाग जाने वाला है।`,
+  `प्रोजेक्ट में घटिया सामग्री इस्तेमाल हुई है।`]],
+  ['p',`उन्होंने कहा कि ये बातें उनके पूर्व कर्मचारियों और कुछ अनाम दुकान मालिकों ने फैलाई हैं, और यह जानकारी झूठी तथा गलतफ़हमी पर आधारित है। उन्होंने कहा कि वे कहीं भाग नहीं रहे, क्योंकि उनका पुश्तैनी परिवार, माता-पिता, भाई और घर सब पुणे में हैं, और वे प्रोजेक्ट पूरा करके मालिकों को सौंपने के लिए प्रतिबद्ध हैं।`],
+  ['p',`उन्होंने कहा कि इन धारणाओं की वजह से उन्होंने ₹5 करोड़ का एक पक्का निवेश खो दिया, जिसकी पुष्टि उनकी थर्ड-पार्टी सेल्स चैनल पार्टनर फर्म ने की। बैठक के बाद एक अपर ग्राउंड फ्लोर मालिक ने कहा कि उन्होंने 2 निवेशकों को, जो हर एक ₹5 करोड़ के थे, एग्रीमेंट पर हस्ताक्षर करते और बाद में पूर्व कर्मचारियों द्वारा दी गई झूठी जानकारी के कारण पीछे हटते देखा।`],
+  ['p',`घटिया सामग्री के आरोप पर बिल्डर ने कहा कि कुछ महीने पहले एक तेज़ हवा वाले दिन सामने वाले प्रोजेक्ट के ज़्यादातर काँच टूट गए, जबकि उनके प्रोजेक्ट के काँच सलामत रहे और किसी में दरार तक नहीं आई। उन्होंने कहा कि वे बाद में नवीनतम आर्किटेक्ट रिपोर्ट भी साझा करेंगे।`]]},
+ {h:`9. समापन टिप्पणियाँ`,b:[['ul',[
+  `अपने समापन वक्तव्य में बिल्डर ने माना कि प्रोजेक्ट समय पर पूरा नहीं हुआ और मालिकों को परेशानी उठानी पड़ी। उन्होंने कहा कि वे एक कठिन दौर (परीक्षा की घड़ी) से गुज़र रहे हैं और मालिकों से सहयोग माँगा। उन्होंने कहा कि वे पूरी कोशिश कर रहे हैं और किसी भी हाल में प्रोजेक्ट पूरा करेंगे। उन्होंने सभी दुकान मालिकों से अपील की कि प्रोजेक्ट के बारे में अफ़वाहों पर विश्वास न करें और न फैलाएँ, और किसी भी स्पष्टीकरण या शंका के लिए वे उपलब्ध हैं।`,
+  `बैठक के बाद श्री काज़ी, जो एक दुकान मालिक और वरिष्ठ केंद्र सरकार के कर्मचारी हैं, ने कहा कि वे 13 वर्षों से कई प्रोजेक्ट्स में बिल्डर से जुड़े हैं और उनकी प्रोफ़ेशनलिज़्म को लेकर उन्हें कभी कोई गंभीर शिकायत नहीं रही।`,
+  `श्री काज़ी ने कुछ सदस्यों को व्यक्तिगत रूप से सलाह भी दी कि इस स्तर पर कोई कानूनी कार्रवाई न करें। वरिष्ठ सरकारी कर्मचारी होने के नाते उन्होंने कहा कि उन्हें पता है कि सरकार में काम करने वाले लोग ऐसे मामलों पर कैसी प्रतिक्रिया देते हैं। चूँकि ज़्यादातर काम पूरा हो चुका है, उनका मानना था कि बचे हुए काम पर कानूनी कार्रवाई करने से दुकान मालिकों को और लंबे समय तक परेशानी झेलनी पड़ेगी।`,
+  `और भी दुकान मालिकों ने ऐसे ही विचार रखे, जिनमें एक प्रैक्टिस करने वाले वकील और कानून की जानकारी रखने वाले लोग शामिल थे।`]]]},
+ {h:`10. बैठक के बाद मालिकों की आपसी चर्चा`,b:[['p',`बैठक के बाद मालिकों ने आपस में निम्न बातों पर चर्चा की। इन पर बैठक में निर्णय नहीं हुआ, लेकिन इन्हें बिल्डर के सामने रखा जाएगा।`],['ol',[
+  `वर्तमान में चालू और किराये पर दी गई दुकानों के मालिक बिल्डर के साथ एक अलग, विशेष बैठक चाहते हैं। उन्होंने बकाया मेंटेनेंस वसूलने और इमारत को सुचारु रूप से चलाने में मदद की पेशकश की।`,
+  `बिल्डर के साथ हर 15 दिन में बैठक करना।`,
+  `धन की व्यवस्था होने तक हर 2 से 3 दिन में बिल्डर से धन जुटाने की प्रगति का अपडेट माँगना।`,
+  `भविष्य की बैठकें बेहतर ढंग से आयोजित करना: मालिक पहले आपस में मिलें, मुद्दे तय करें और कुछ प्रवक्ता चुनें, जो अकेले बिल्डर से बात करें। बाकी लोगों की ओर से केवल कुछ ही सवाल।`]]]}
+ ]},
+
+mr:{
+ kicker:`बैठकीचे इतिवृत्त (MoM)`,
+ title:`युनिटास दुकान मालक आणि बिल्डर यांच्यातील बैठक`,
+ labels:[`तारीख`,`ठिकाण`,`बिल्डरकडून उपस्थित`,`उपस्थित मालक`],
+ vals:[`13 डिसेंबर 2026`,`युनिटास फॅशन सेंटर`,`श्री. साकिब अली सय्यद आणि श्री. झोहेब अली सय्यद`,`50 पेक्षा जास्त दुकान मालक`],
+ intro:`युनिटास फॅशन सेंटर येथे दुकान मालकांची बिल्डरसोबत बैठक झाली. श्री. साकिब अली सय्यद यांनी सुरुवातीला सांगितले की प्रोजेक्ट आणि स्वतःबद्दल निर्माण झालेल्या नकारात्मक समजुतींबद्दल त्यांना स्पष्टीकरण द्यायचे आहे आणि ते एकेक करून सर्व प्रश्नांची उत्तरे देण्यास तयार आहेत. त्यांना काही प्रश्न विचारण्यात आले आणि त्यांनी प्रत्येकाचे उत्तर दिले. मागील बैठकीनंतर जवळपास कोणतेही काम झालेले नाही हे बिल्डरने मान्य केले, आणि याचे तसेच नुकसानभरपाई व OC प्रलंबित असण्याचे कारण निधीची कमतरता असल्याचे सांगितले; निधीची व्यवस्था ते करत आहेत. चर्चेचे मुद्दे खाली नोंदवले आहेत. **सर्व आकडेवारी आणि स्पष्टीकरणे ही बिल्डरचीच विधाने आहेत.**`,
+ note:`सोयीसाठी हे पान चार भाषांमध्ये उपलब्ध आहे. शब्दांत फरक आढळल्यास इंग्रजी आवृत्ती ग्राह्य धरली जाईल.`,
+ sec:[
+ {h:`1. प्रोजेक्टची सद्यस्थिती आणि पूर्णत्वाची वेळमर्यादा`,b:[['ul',[
+  `मागील बैठकीनंतर जवळपास कोणतेही काम झालेले नाही हे बिल्डरने मान्य केले.`,
+  `त्यांनी सांगितले की प्रोजेक्टचे उर्वरित काम, नुकसानभरपाई, OC आणि तत्सम बाबी निधीच्या कमतरतेमुळे प्रलंबित आहेत. ते निधीची व्यवस्था करत आहेत आणि येत्या काही दिवसांत 230 दुकानांच्या पक्क्या डीलमधून ती होईल अशी त्यांची अपेक्षा आहे.`,
+  `त्यांनी डीलची झलक दाखवली, पण तपशील सार्वजनिक करण्यास नकार दिला. आणखी काही जबाबदार सदस्यांना तपशील देऊ शकतो आणि 2 जणांना तो आधीच दिला आहे, असे त्यांनी सांगितले.`,
+  `तसेच, कोणत्याही दुकान मालकाकडे डेव्हलपर किंवा गुंतवणूकदार असतील तर त्यांना आणता येईल आणि त्यांच्यासोबतही सहकार्य करण्यास ते तयार आहेत, असेही ते म्हणाले.`,
+  `निधी उभारण्याच्या प्लॅन B बद्दल विचारले असता, ते इतर काही गुंतवणूकदारांच्या संपर्कातही आहेत असे त्यांनी सांगितले. काहीच जमले नाही तर ते स्वतःची मालमत्ता विकून प्रोजेक्ट पूर्ण करतील.`,
+  `निधी मिळाल्यानंतर प्रोजेक्ट 3.5 महिन्यांत पूर्ण होईल, आणि इलेक्ट्रिक मीटर वाटपासाठी आणखी 2 महिने लागतील, असे त्यांनी सांगितले.`]]]},
+ {h:`2. गहाण (मॉर्गेज)`,b:[['p',`मालकांनी विचारले की संपूर्ण प्रोजेक्ट आणि सर्व दुकाने बँकेकडे गहाण आहेत ही माहिती खरी आहे का, आणि कर्जाची रक्कम व शिल्लक किती आहे.`],['ul',[
+  `बिल्डरने सांगितले की हे खरे नाही आणि नोंदणीकृत मालमत्ता गहाण ठेवता येत नाही. कर्जाच्या वेळी जी दुकाने बुक झालेली नव्हती, फक्त तीच गहाण ठेवण्यात आली.`,
+  `त्यांनी गहाण दुकानांच्या क्रमांकांच्या यादीची सॉफ्ट कॉपी (PDF) दाखवली, जी क्रमवार नव्हती. ही माहिती RERA साइटवरही तपासता येईल, असे त्यांनी सांगितले.`,
+  `त्यांनी सांगितले की यादीत एखाद्या मालकाला आपल्या दुकानाचा क्रमांक आढळला, तर त्याचा अर्थ ते दुकान गहाणानंतर बुक झाले होते, आणि त्यासाठी बिल्डरने NOC घेतली असण्याची शक्यता आहे.`,
+  `कर्जाची रक्कम ₹24 कोटी होती आणि सुमारे ₹13.5 कोटी अजून बाकी आहेत, असे बिल्डरने सांगितले.`]]]},
+ {h:`3. भाडे आणि नुकसानभरपाई`,b:[['p',`बिल्डरने मालकांना भाडे किंवा नुकसानभरपाईपोटी ₹2.5 कोटी दिल्याचा दावा केला आहे; त्याबाबत मालकांनी तथ्ये विचारली.`],['ul',[
+  `ते हे एकेकाला सिद्ध करून दाखवू शकतात, असे बिल्डरने सांगितले.`,
+  `उपस्थित काही मालकांनी ते मिळाल्याचे खुलेपणाने मान्य केले. कालावधी वेगवेगळा होता; काहींना 6 महिने किंवा अधिक, तर काहींना 1 वर्ष मिळाले. त्यांपैकी कोणालाही गेल्या 3 ते 4 महिन्यांत मिळालेले नाही.`,
+  `**उर्वरित भाडे:** ज्या मालकांनी दुकानाचे पैसे पूर्ण भरले आहेत, त्या सर्वांना मालकांनी ताबा घेईपर्यंत उर्वरित भाडे देण्याचे बिल्डरने मान्य केले. उर्वरित मजल्यांचे प्रलंबित काम पूर्ण करणे हे त्यांचे सर्वोच्च प्राधान्य आहे, म्हणून 3 महिन्यांनंतर पहिल्या मजल्यापासून वरपर्यंतच्या मजल्यांचे भाडे देण्याचा ते प्रयत्न करतील.`,
+  `**अप्पर ग्राउंड फ्लोअर:** Best Way, Café Ash आणि High Octane यांसारखी जी दुकाने बिल्डर स्वतः चालवतो, त्यांच्या मालकांना भेटून चर्चा करू शकतो, असे त्याने सांगितले.`]]]},
+ {h:`4. नोंदणी आणि करार`,b:[['ul',[
+  `बिल्डरने सांगितले की नोंदण्या काही महिने थांबवल्या होत्या पण कधीच बंद केल्या नाहीत, आणि अलीकडे काही पूर्ण झाल्या आहेत.`,
+  `सोमवार किंवा मंगळवारपासून श्री. झोहेब अली सय्यद युनिटास ऑफिसमध्ये बसतील आणि मालकांना नोंदणीसाठी मदत करतील.`]]]},
+ {h:`5. मेंटेनन्स, एस्केलेटर आणि वीज`,b:[['ul',[
+  `मालकांनी विचारले की दिवसाच्या सुरुवातीपासून एस्केलेटर आणि वीज का उपलब्ध नाहीत.`,
+  `बिल्डरने सांगितले की मालकांनी त्यांचे मेंटेनन्स भरलेले नाही. ज्या मालकांकडे दुकानाचा ताबा आहे त्यांना त्यांनी थकीत मेंटेनन्स भरण्याचे आवाहन केले, जेणेकरून सुविधा सुरू राहतील.`,
+  `थकीत मेंटेनन्स वेळेवर मिळाल्यास एस्केलेटरही सकाळी 10 वाजता सुरू केले जातील, असे त्यांनी सांगितले.`]]]},
+ {h:`6. ग्राउंड फ्लोअर जिन्याची रेलिंग`,b:[['p',`ग्राउंड फ्लोअरच्या जिन्यावर शक्य तितक्या लवकर रेलिंग (सुरक्षा बार) बसवण्यात येईल.`]]},
+ {h:`7. स्टाफ आणि कामाचे अपडेट`,b:[['ul',[
+  `**स्टाफ:** युनिटास सोडून गेलेल्या कर्मचाऱ्यांबद्दल विचारले असता, नवीन स्टाफची भरती सुरू झाली असल्याचे बिल्डरने सांगितले.`,
+  `**कामाचे अपडेट:** एक Google Sheet लिंक शेअर केली जाईल, ती नियमितपणे अपडेट केली जाईल आणि जबाबदार सदस्यांना उपलब्ध असेल.`]]]},
+ {h:`8. नकारात्मक समजुतींवर स्पष्टीकरण`,b:[['p',`बिल्डरने या समजुतींवर स्पष्टीकरण दिले:`],['ol',[
+  `सर्व दुकाने गहाण आहेत. त्यांनी मुद्दा 2 मध्ये नोंदवल्याप्रमाणे उत्तर दिले.`,
+  `बिल्डरने ठरावीक रकमेचा आर्थिक अपहार केला आणि पैसे कॅनडाला हलवले.`,
+  `बिल्डर कॅनडाला पळून जाणार आहे.`,
+  `प्रोजेक्टमध्ये निकृष्ट दर्जाचे साहित्य वापरले गेले.`]],
+  ['p',`त्यांनी सांगितले की हे त्यांच्या माजी कर्मचाऱ्यांनी आणि काही अनामिक दुकान मालकांनी पसरवले आहे, आणि ही माहिती खोटी आणि गैरसमजातून आलेली आहे. ते कुठेही पळून जात नाहीत, कारण त्यांचे वडिलोपार्जित कुटुंब, आई-वडील, भाऊ आणि घर हे सर्व पुण्यात आहे, आणि प्रोजेक्ट पूर्ण करून मालकांना सोपवण्यास ते बांधील आहेत, असे त्यांनी सांगितले.`],
+  ['p',`त्यांनी सांगितले की या समजुतींमुळे त्यांनी ₹5 कोटींची एक निश्चित गुंतवणूक गमावली, ज्याला त्यांच्या थर्ड-पार्टी सेल्स चॅनल पार्टनर फर्मने दुजोरा दिला. बैठकीनंतर अप्पर ग्राउंड फ्लोअरच्या एका मालकाने सांगितले की प्रत्येकी ₹5 कोटींच्या 2 गुंतवणूकदारांनी करारावर सही केलेली आणि नंतर माजी कर्मचाऱ्यांनी दिलेल्या खोट्या माहितीमुळे माघार घेतलेली त्यांनी पाहिले.`],
+  ['p',`निकृष्ट साहित्याच्या आरोपावर बिल्डरने सांगितले की काही महिन्यांपूर्वी वाऱ्याच्या दिवशी समोरच्या प्रोजेक्टच्या बहुतांश काचा फुटल्या, पण त्यांच्या प्रोजेक्टच्या काचा सुरक्षित राहिल्या आणि एकीलाही तडा गेला नाही. नवीनतम आर्किटेक्ट रिपोर्टही ते नंतर शेअर करतील, असे त्यांनी सांगितले.`]]},
+ {h:`9. समारोपाचे मुद्दे`,b:[['ul',[
+  `आपल्या समारोपाच्या भाषणात बिल्डरने प्रोजेक्ट वेळेवर पूर्ण झाला नाही आणि मालकांना त्रास सहन करावा लागला हे मान्य केले. ते कठीण काळातून (परीक्षेच्या काळातून) जात आहेत असे सांगून त्यांनी मालकांचे सहकार्य मागितले. ते पूर्ण प्रयत्न करत आहेत आणि काहीही झाले तरी प्रोजेक्ट पूर्ण करतील, असे ते म्हणाले. सर्व दुकान मालकांना त्यांनी आवाहन केले की प्रोजेक्टबद्दलच्या अफवांवर विश्वास ठेवू नये आणि त्या पसरवू नयेत, तसेच कोणत्याही स्पष्टीकरणासाठी किंवा शंकेसाठी ते उपलब्ध आहेत.`,
+  `बैठकीनंतर श्री. काझी, जे दुकान मालक आणि वरिष्ठ केंद्र सरकारी कर्मचारी आहेत, यांनी सांगितले की ते 13 वर्षांपासून अनेक प्रोजेक्ट्समध्ये बिल्डरशी जोडलेले आहेत आणि त्यांच्या व्यावसायिकतेबद्दल त्यांची कधीही गंभीर तक्रार नव्हती.`,
+  `श्री. काझी यांनी काही सदस्यांना वैयक्तिकरित्या या टप्प्यावर कायदेशीर कारवाई टाळण्याचा सल्लाही दिला. वरिष्ठ सरकारी कर्मचारी म्हणून सरकारमध्ये काम करणारे लोक अशा प्रकरणांवर कशी प्रतिक्रिया देतात हे आपल्याला माहीत आहे, असे ते म्हणाले. बहुतांश काम आधीच पूर्ण झाले असल्याने, उर्वरित कामासाठी कायदेशीर कारवाई केल्यास दुकान मालकांना अधिक काळ त्रास सहन करावा लागेल, असे त्यांना वाटले.`,
+  `आणखी काही दुकान मालकांनीही असेच मत मांडले, त्यांपैकी एक प्रॅक्टिसिंग वकील आणि कायद्याची माहिती असलेले लोक होते.`]]]},
+ {h:`10. बैठकीनंतर मालकांमधील चर्चा`,b:[['p',`बैठकीनंतर मालकांनी आपापसात पुढील गोष्टींवर चर्चा केली. यावर बैठकीत निर्णय झाला नव्हता, परंतु ते बिल्डरसमोर मांडले जातील.`],['ol',[
+  `सध्या सुरू असलेल्या आणि भाड्याने दिलेल्या दुकानांचे मालक बिल्डरसोबत स्वतंत्र बैठक घेऊ इच्छितात. थकीत मेंटेनन्सची वसुली करण्यात आणि इमारत सुरळीत चालवण्यात मदत करण्याची त्यांनी तयारी दर्शवली.`,
+  `बिल्डरसोबत दर 15 दिवसांनी बैठक घेणे.`,
+  `निधीची व्यवस्था होईपर्यंत दर 2 ते 3 दिवसांनी निधी उभारण्याबाबत बिल्डरकडून अपडेट मागणे.`,
+  `भविष्यातील बैठका अधिक चांगल्या आयोजित करणे: मालकांनी आधी भेटून मुद्दे ठरवावेत आणि काही प्रवक्ते नेमावेत, जे एकटेच बिल्डरशी बोलतील. बाकीच्यांकडून फक्त थोडेच प्रश्न.`]]]}
+ ]},
+
+hg:{
+ kicker:`Minutes of meeting`,
+ title:`Unitas Shop Owners aur Builder ki Meeting`,
+ labels:[`Date`,`Venue`,`Builder side se present`,`Owners present`],
+ vals:[`13 December 2026`,`Unitas Fashion Centre`,`Mr. Saqib Ali Sayyed aur Mr. Zoheb Ali Sayyed`,`50 se zyada shop owners`],
+ intro:`Unitas Fashion Centre mein shop owners ki builder ke saath meeting hui. Mr. Saqib Ali Sayyed ne shuru mein kaha ki project aur unke bare mein jo negative perceptions bane hain, unpar woh clarify karna chahte hain aur ek-ek karke sab sawalon ke jawab dene ko ready hain. Kuch sawal pooche gaye aur unhone har ek ka jawab diya. Builder ne maana ki pichli meeting ke baad se lagbhag koi kaam nahi hua hai, aur isko tatha pending compensation aur OC ko funds ki kami ki wajah bataya, jiska arrangement woh kar rahe hain. Discuss hue points neeche diye gaye hain. **Saare figures aur explanations builder ke apne statements hain.**`,
+ note:`Yeh page suvidha ke liye chaar languages mein available hai. Kisi wording mein farak ho toh English version maanya hoga.`,
+ sec:[
+ {h:`1. Project status aur completion timeline`,b:[['ul',[
+  `Builder ne maana ki pichli meeting ke baad se lagbhag koi kaam nahi hua hai.`,
+  `Unhone kaha ki project ka pending work, compensation, OC aur aise saare matters funds ki kami ki wajah se pending hain. Woh funds arrange kar rahe hain, jo unhe aane wale kuch dino mein 230 shops ki ek confirmed deal se hone ki ummeed hai.`,
+  `Unhone deal ki ek jhalak dikhayi, lekin details public karne se mana kar diya. Unhone kaha ki woh kuch aur responsible members ke saath details share kar sakte hain, aur 2 logon ke saath pehle hi share kar chuke hain.`,
+  `Unhone yeh bhi kaha ki agar kisi shop owner ke paas koi developer ya investors hain, toh woh unhe la sakte hain, aur woh unke saath bhi collaborate karne ko ready hain.`,
+  `Funds arrange karne ke Plan B ke bare mein poochne par unhone kaha ki woh kuch aur investors ke touch mein bhi hain. Agar kuch bhi kaam nahi bana, toh woh apni property bechkar project complete karenge.`,
+  `Funds milne ke baad, unhone kaha ki project 3.5 mahine mein complete ho jayega, aur electric meters allot karne ke liye 2 mahine extra lagenge.`]]]},
+ {h:`2. Mortgage`,b:[['p',`Owners ne poocha ki kya yeh information sahi hai ki poora project aur saari shops bank ke paas mortgage hain, aur loan amount aur balance kitna hai.`],['ul',[
+  `Builder ne kaha ki yeh sach nahi hai aur registered property mortgage nahi ho sakti. Loan ke time jo shops book nahi hui thi, sirf wahi mortgage ki gayi.`,
+  `Unhone mortgaged shop numbers ki list ki soft copy (PDF) dikhayi, jo sequential nahi thi. Unhone kaha ki ise RERA site par bhi verify kiya ja sakta hai.`,
+  `Unhone kaha ki agar kisi owner ko list mein apni shop ka number milta hai, toh iska matlab shop mortgage ke baad book hui thi, aur builder ne uske liye NOC liya ho sakta hai.`,
+  `Builder ne bataya ki loan amount ₹24 crore tha aur lagbhag ₹13.5 crore abhi outstanding hai.`]]]},
+ {h:`3. Rent aur compensation`,b:[['p',`Owners ne builder ke is claim par facts maange ki ₹2.5 crore owners ko rent ya compensation ke roop mein diye ja chuke hain.`],['ul',[
+  `Builder ne kaha ki woh ise ek-ek karke prove kar sakte hain.`,
+  `Maujood kuch owners ne khulkar maana ki unhe yeh mila hai. Period alag-alag raha, kisi ko 6 mahine ya usse zyada aur kisi ko 1 saal tak mila. Unmein se kisi ko pichle 3 se 4 mahine mein nahi mila hai.`,
+  `**Balance rent:** Builder ne commit kiya ki jin owners ne apni shop ka payment clear kar diya hai, un sabko owners ke possession lene tak ka balance rent diya jayega. Unki top priority baaki floors ka pending work complete karna hai, isliye woh 3 mahine baad 1st floor se top floor tak rent dene ki koshish karenge.`,
+  `**Upper ground floor:** Jo shops builder khud chalate hain, jaise Best Way, Café Ash aur High Octane, unke owners se woh mil kar discuss kar sakte hain, aisa unhone kaha.`]]]},
+ {h:`4. Registration aur agreements`,b:[['ul',[
+  `Builder ne kaha ki registrations kuch mahino ke liye ruke the lekin kabhi band nahi hue, aur haal hi mein kuch complete hue hain.`,
+  `Monday ya Tuesday se Mr. Zoheb Ali Sayyed Unitas office mein baithenge aur owners ko registration mein help karenge.`]]]},
+ {h:`5. Maintenance, escalators aur electricity`,b:[['ul',[
+  `Owners ne poocha ki din ki shuruaat se escalators aur electricity kyun available nahi hain.`,
+  `Builder ne kaha ki owners ne apna maintenance pay nahi kiya hai. Unhone un owners se appeal ki jinke paas shop ka possession hai ki woh balance maintenance pay karein taaki facilities chalti rahein.`,
+  `Unhone kaha ki agar pending maintenance time par mil jata hai, toh escalators bhi subah 10 baje on kar diye jayenge.`]]]},
+ {h:`6. Ground floor staircase railing`,b:[['p',`Ground floor ki staircase par railing bars jaldi se jaldi lagaye jayenge.`]]},
+ {h:`7. Staff aur work updates`,b:[['ul',[
+  `**Staff:** Unitas chhodkar gaye employees ke bare mein poochne par builder ne kaha ki naye staff ki recruitment shuru ho chuki hai.`,
+  `**Work updates:** Ek Google Sheet ka link share kiya jayega, jo regularly update hogi aur responsible members ke liye accessible hogi.`]]]},
+ {h:`8. Negative perceptions par clarification`,b:[['p',`Builder ne in perceptions par clarification diya:`],['ol',[
+  `Saari shops mortgage hain. Unhone point 2 mein record ke mutabik jawab diya.`,
+  `Builder ne ek certain amount ka financial fraud kiya aur paisa Canada move kar diya.`,
+  `Builder Canada bhaag jane wala hai.`,
+  `Project mein substandard materials use hue hain.`]],
+  ['p',`Unhone kaha ki yeh baatein unke ex-employees aur kuch unnamed shop owners ne failayi hain, aur yeh information jhooti aur galatfehmi par based hai. Unhone kaha ki woh kahin bhaag nahi rahe, kyunki unka ancestral family, parents, brother aur ghar sab Pune mein hain, aur woh project complete karke owners ko hand over karne ke liye committed hain.`],
+  ['p',`Unhone kaha ki in perceptions ki wajah se unhone ₹5 crore ka ek confirmed investment kho diya, jiski confirmation unki third-party sales channel partner firm ne di. Meeting ke baad ek upper ground floor owner ne kaha ki unhone 2 investors ko, jo har ek ₹5 crore ke the, agreement sign karte aur baad mein ex-employees ki di hui false information ki wajah se peeche hatte dekha.`],
+  ['p',`Substandard materials ke allegation par builder ne kaha ki kuch mahine pehle ek hawa wale din saamne wale project ke zyada tar glass toot gaye, jabki unke project ke glass safe rahe aur kisi mein crack tak nahi aayi. Unhone kaha ki woh latest architect reports bhi baad mein share karenge.`]]},
+ {h:`9. Closing remarks`,b:[['ul',[
+  `Apne closing note mein builder ne maana ki project time par complete nahi hua aur owners ko suffer karna pada. Unhone kaha ki woh ek testing time se guzar rahe hain aur owners se support maanga, aur kaha ki woh poori koshish kar rahe hain aur kisi bhi haalat mein project complete karenge. Unhone saare shop owners se appeal ki ki project ke bare mein rumours par believe na karein aur na failayein, aur kisi bhi clarification ya doubt ke liye woh available hain.`,
+  `Meeting ke baad Mr. Kazi, jo ek shop owner aur senior central government servant hain, ne kaha ki woh 13 saal se multiple projects mein builder ke saath associated hain aur unki professionalism ko lekar unhe kabhi koi serious complaint nahi rahi.`,
+  `Mr. Kazi ne kuch members ko personally yeh bhi advise kiya ki is stage par koi legal action na lein. Senior government employee hone ke naate unhone kaha ki unhe pata hai ki government mein kaam karne wale log aise matters par kaise react karte hain. Kyunki zyada tar kaam complete ho chuka hai, unka maanna tha ki leftover work par legal action lene se shop owners ko aur lambe time tak suffer karna padega.`,
+  `Aur shop owners ne bhi aise hi views rakhe, jinmein ek practising advocate aur law se familiar log shamil the.`]]]},
+ {h:`10. Meeting ke baad owners ke beech discussion`,b:[['p',`Meeting ke baad owners ne aapas mein neeche diye points discuss kiye. Yeh meeting mein decide nahi hue the, lekin builder ke saamne rakhe jayenge.`],['ol',[
+  `Currently operating aur rented-out shops ke owners builder ke saath ek exclusive meeting chahte hain. Unhone pending maintenance recover karne aur building ko smoothly chalane mein help karne ki pesh-kash ki.`,
+  `Builder ke saath har 15 din mein meeting karna.`,
+  `Funds arrange hone tak har 2 se 3 din mein builder se funds ke arrangement ka update maangna.`,
+  `Future meetings ko better organise karna: owners pehle mil kar points finalise karein aur kuch spokespersons appoint karein, jo akele builder se baat karein. Baaki logon se sirf kuch hi sawal.`]]]}
+ ]}
+};
+
+const app=document.getElementById("app");
+let cur=null;
+
+function rich(el,s){ // **bold** only; text is inserted as text nodes
+  s.split("**").forEach((part,i)=>{
+    if(!part) return;
+    if(i%2){const b=document.createElement("strong");b.textContent=part;el.appendChild(b);}
+    else el.appendChild(document.createTextNode(part));
+  });
+}
+function save(k){try{localStorage.setItem("unitas-mom-lang",k)}catch(e){}}
+function load(){try{return localStorage.getItem("unitas-mom-lang")}catch(e){return null}}
+function fromHash(){const h=(location.hash||"").slice(1);const l=LANGS.find(x=>x.hash===h);return l?l.k:null}
+
+function el(tag,cls,txt){const e=document.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;return e}
+
+function showPicker(){
+  cur=null; app.textContent=""; document.title="Unitas meeting minutes";
+  document.documentElement.lang="en";
+  const box=el("div","pick");
+  const head=el("div");
+  head.appendChild(el("div","kick","Unitas Fashion Centre · 13 Dec 2026"));
+  head.appendChild(el("h1",null,"Choose your language"));
+  head.appendChild(el("p","sub","भाषा चुनें · भाषा निवडा · Apni language chuniye"));
+  box.appendChild(head);
+  const g=el("div","langs");
+  LANGS.forEach(l=>{
+    const b=el("button");b.type="button";b.id="pick-"+l.k;
+    b.appendChild(el("b",null,l.name));b.appendChild(el("span",null,l.sub));
+    b.onclick=()=>show(l.k);
+    g.appendChild(b);
+  });
+  box.appendChild(g);
+  app.appendChild(box);
+}
+
+function show(k,fromHashChange){
+  const L=LANGS.find(x=>x.k===k), d=T[k]; if(!L||!d) return showPicker();
+  cur=k; save(k);
+  if(!fromHashChange && location.hash!=="#"+L.hash){history.replaceState(null,"","#"+L.hash)}
+  document.documentElement.lang=L.lang;
+  app.textContent="";
+  const bar=el("div","bar"); const seg=el("div","seg"); seg.setAttribute("role","group"); seg.setAttribute("aria-label","Language");
+  LANGS.forEach(l=>{
+    const b=el("button",null,l.name);b.type="button";b.id="lang-"+l.k;
+    b.setAttribute("aria-pressed",String(l.k===k));
+    b.onclick=()=>show(l.k);
+    seg.appendChild(b);
+  });
+  bar.appendChild(seg); app.appendChild(bar);
+
+  const doc=el("article","doc");
+  doc.appendChild(el("div","kicker",d.kicker));
+  doc.appendChild(el("h1","title",d.title));
+  const info=el("dl","info");
+  d.labels.forEach((lab,i)=>{const r=el("div");r.appendChild(el("dt",null,lab));r.appendChild(el("dd",null,d.vals[i]));info.appendChild(r)});
+  doc.appendChild(info);
+  const intro=el("p");rich(intro,d.intro);doc.appendChild(intro);
+  d.sec.forEach(s=>{
+    doc.appendChild(el("h2",null,s.h));
+    s.b.forEach(([t,c])=>{
+      if(t==="p"){const p=el("p");rich(p,c);doc.appendChild(p)}
+      else{const list=el(t);c.forEach(x=>{const li=el("li");rich(li,x);list.appendChild(li)});doc.appendChild(list)}
+    });
+  });
+  doc.appendChild(el("p","note",d.note));
+  app.appendChild(doc);
+  document.title="Unitas meeting minutes";
+  window.scrollTo(0,0);
+}
+
+window.addEventListener("hashchange",()=>{const k=fromHash();if(k&&k!==cur)show(k,true)});
+(function start(){
+  const k=fromHash()||load();
+  if(k&&T[k]) show(k); else showPicker();
+})();
+</script>
+
+</body>
+</html>
